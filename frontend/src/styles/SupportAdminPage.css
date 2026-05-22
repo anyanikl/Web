@@ -1,0 +1,380 @@
+/* SupportAdminPage.css - стили для панели поддержки */
+
+.support-admin {
+    padding: 1rem;
+    height: calc(100vh - 80px); /* ← фиксированная высота */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* ← убираем скролл у страницы */
+}
+
+.support-admin__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.support-admin__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.support-admin__chat-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Левая панель */
+.support-admin__chats-panel {
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.support-admin__chats-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+.support-admin__chats-header h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.support-admin__filters {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.support-admin__filter-btn {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: background 0.2s;
+}
+
+.support-admin__filter-btn--active {
+    background: #4a90e2;
+    color: white;
+}
+
+.support-admin__filter-btn--inactive {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.support-admin__chats-list {
+    flex: 1;
+    overflow-y: auto; /* ← скролл здесь! */
+    min-height: 0;
+}
+
+/* Стили для скроллбара списка чатов */
+.support-admin__chats-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.support-admin__chats-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.support-admin__chats-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.support-admin__chat-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.support-admin__chat-item:hover {
+    background: #f1f5f9;
+}
+
+.support-admin__chat-item--active {
+    background: #e8f4f8;
+}
+
+.support-admin__chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.support-admin__chat-closed {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.support-admin__chat-date {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.support-admin__chat-preview {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.support-admin__chat-badge {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.support-admin__chat-badge--work {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.support-admin__chat-badge--waiting {
+    background: #fff3e0;
+    color: #ed6c02;
+}
+
+/* Правая панель */
+.support-admin__chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.support-admin__chat-area-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.support-admin__chat-area-title h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.support-admin__chat-area-subtitle {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.support-admin__chat-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.support-admin__assign-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.support-admin__close-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    background: white;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.support-admin__closed-badge {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    color: #94a3b8;
+}
+
+.support-admin__messages-area {
+    flex: 1;
+    overflow-y: auto; /* ← скролл здесь! */
+    padding: 1rem;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Стили для скроллбара сообщений */
+.support-admin__messages-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.support-admin__messages-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.support-admin__messages-area::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.support-admin__message {
+    display: flex;
+}
+
+.support-admin__message--received {
+    justify-content: flex-start;
+}
+
+.support-admin__message--sent {
+    justify-content: flex-end;
+}
+
+.support-admin__message-bubble {
+    max-width: 70%;
+    padding: 0.75rem 1rem;
+    border-radius: 16px;
+    word-wrap: break-word;
+}
+
+.support-admin__message-bubble--received {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.support-admin__message-bubble--sent {
+    background: #4a90e2;
+    color: white;
+}
+
+.support-admin__message-sender {
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+    opacity: 0.7;
+}
+
+.support-admin__message-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.support-admin__message-time {
+    font-size: 0.6rem;
+    margin-top: 0.25rem;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.support-admin__input-area {
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.support-admin__input {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    outline: none;
+    font-size: 0.875rem;
+}
+
+.support-admin__input:focus {
+    border-color: #4a90e2;
+}
+
+.support-admin__send-btn {
+    border-radius: 24px;
+    padding: 0.75rem 1.5rem;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.support-admin__empty-chat {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+}
+
+.support-admin__empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Статистика */
+.support-admin__stats {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    justify-content: space-around;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.support-admin__stat {
+    text-align: center;
+}
+
+.support-admin__stat-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.support-admin__stat-value--blue {
+    color: #4a90e2;
+}
+
+.support-admin__stat-value--green {
+    color: #2e7d32;
+}
+
+.support-admin__stat-value--gray {
+    color: #94a3b8;
+}
+
+.support-admin__stat-label {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.support-admin__loading {
+    text-align: center;
+    padding: 2rem;
+}

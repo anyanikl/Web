@@ -1,0 +1,303 @@
+/* SupportPage.css - стили для страницы поддержки пользователя */
+
+.support-page {
+    padding: 2rem;
+    height: calc(100vh - 100px); /* ← фиксированная высота, чтобы страница не скроллилась */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* ← убираем скролл у страницы */
+}
+
+.support-page__title {
+    margin-bottom: 1rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.support-page__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.support-page__chat-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    flex: 1; /* ← занимает всё оставшееся место */
+    overflow: hidden; /* ← скрываем переполнение у контейнера */
+}
+
+/* Левая панель - список чатов */
+.support-page__chats-panel {
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden; /* ← важно! */
+}
+
+.support-page__chats-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+.support-page__chats-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.support-page__chats-list {
+    flex: 1;
+    overflow-y: auto; /* ← скролл здесь! */
+    min-height: 0; /* ← ключевой момент для flex */
+}
+
+/* Стили для скроллбара списка чатов */
+.support-page__chats-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.support-page__chats-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.support-page__chats-list::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.support-page__chat-item {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.support-page__chat-item:hover {
+    background: #f1f5f9;
+}
+
+.support-page__chat-item--active {
+    background: #e8f4f8;
+}
+
+.support-page__chat-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.support-page__chat-status {
+    font-size: 0.7rem;
+    color: #94a3b8;
+}
+
+.support-page__chat-date {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.support-page__chat-last-message {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.support-page__chat-badge {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 12px;
+    display: inline-block;
+}
+
+.support-page__chat-badge--operator {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.support-page__chat-badge--waiting {
+    background: #fff3e0;
+    color: #ed6c02;
+}
+
+/* Правая панель - область чата */
+.support-page__chat-area {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden; /* ← важно! */
+}
+
+.support-page__chat-header {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+.support-page__chat-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.support-page__chat-subheader {
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.support-page__messages-area {
+    flex: 1;
+    overflow-y: auto; /* ← скролл здесь! */
+    padding: 1rem;
+    min-height: 0; /* ← ключевой момент для flex */
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Стили для скроллбара сообщений */
+.support-page__messages-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.support-page__messages-area::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.support-page__messages-area::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 10px;
+}
+
+.support-page__messages-area::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
+
+.support-page__empty-messages {
+    text-align: center;
+    color: #64748b;
+    padding: 2rem;
+}
+
+.support-page__message {
+    display: flex;
+}
+
+.support-page__message--received {
+    justify-content: flex-start;
+}
+
+.support-page__message--sent {
+    justify-content: flex-end;
+}
+
+.support-page__message-bubble {
+    max-width: 70%;
+    padding: 0.75rem;
+    border-radius: 16px;
+    word-wrap: break-word;
+}
+
+.support-page__message-bubble--received {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.support-page__message-bubble--sent {
+    background: #4a90e2;
+    color: white;
+}
+
+.support-page__message-sender {
+    font-size: 0.7rem;
+    margin-bottom: 0.25rem;
+    opacity: 0.7;
+}
+
+.support-page__message-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.4;
+}
+
+.support-page__message-time {
+    font-size: 0.6rem;
+    margin-top: 0.25rem;
+    text-align: right;
+    opacity: 0.7;
+}
+
+.support-page__input-area {
+    padding: 1rem;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.support-page__input {
+    flex: 1;
+    padding: 0.75rem;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    outline: none;
+    font-size: 0.875rem;
+}
+
+.support-page__input:focus {
+    border-color: #4a90e2;
+}
+
+.support-page__send-btn {
+    border-radius: 24px;
+    padding: 0.75rem 1.5rem;
+    background: #4a90e2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.support-page__empty-chat {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+}
+
+.support-page__empty-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.support-page__btn-primary {
+    background: #4a90e2;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.support-page__loading {
+    text-align: center;
+    padding: 2rem;
+}

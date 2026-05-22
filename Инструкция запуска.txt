@@ -1,0 +1,16 @@
+
+
+
+cd ..\Desktop\AirLine\frontend
+npm run dev
+
+cd ..\Desktop\AirLine\backend
+venv\Scripts\activate
+python manage.py runserver
+
+
+
+
+http://localhost:8000/admin/auth/user/
+
+http://localhost:5173/
